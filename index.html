@@ -8,10 +8,30 @@
   :root { --bg:#f4f6fb; --card:#fff; --ink:#1a2233; --muted:#5b6475; --line:#e1e6ef; --accent:#1f4fbf; --ok:#16794a; --warn:#a14f00; --bad:#b42318; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:16px; }
-  header { background:var(--accent); color:#fff; padding:1.25rem 1rem; }
-  header .inner, main, footer { max-width:44rem; margin:0 auto; }
-  h1 { margin:0; font-size:1.5rem; }
-  header p { margin:.25rem 0 0; opacity:.9; font-size:.9rem; }
+  header { background:linear-gradient(160deg, #13306f, var(--accent)); color:#fff; padding:2rem 1rem 1.75rem; }
+  header .inner, main, footer { max-width:760px; margin:0 auto; }
+  h1 { margin:.6rem 0 0; font-size:1.65rem; line-height:1.3; }
+  h1 small { display:block; font-size:1rem; font-weight:600; opacity:.85; }
+  header p { margin:.35rem 0 0; opacity:.92; }
+  .hero-badge { display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:.2rem .7rem; font-size:.8rem; font-weight:700; }
+  .quotes { background:rgba(255,255,255,.1); border-left:4px solid #9fbcff; border-radius:8px; padding:.75rem 1rem; margin:1.1rem 0 .9rem; }
+  .quotes p { margin:.25rem 0; font-size:.95rem; }
+  .hero-solve { font-weight:700; }
+  header .round { font-size:.8rem; opacity:.75; margin-top:.75rem; }
+  .features { display:grid; gap:.75rem; margin:1rem 0; }
+  .features article, .review, .faq { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem; }
+  .features h3, .faq h3 { margin:0 0 .35rem; font-size:1rem; }
+  .features p, .review p, .faq p { margin:0; font-size:.92rem; }
+  .features .num { color:var(--accent); font-weight:800; font-size:.85rem; }
+  @media (min-width:640px) { .features { grid-template-columns:repeat(3, 1fr); } .reviews { grid-template-columns:1fr 1fr; } }
+  .section-title { font-size:1.15rem; margin:1.5rem 0 .75rem; }
+  .reviews { display:grid; gap:.75rem; }
+  .review cite { display:block; margin-top:.6rem; font-style:normal; color:var(--muted); font-size:.85rem; }
+  .faq { margin-bottom:.75rem; }
+  .cta { background:#0f1d40; color:#fff; border-radius:14px; padding:1.5rem 1.25rem; margin:1.5rem 0; text-align:center; }
+  .cta h2 { color:#fff; font-size:1.25rem; margin:0 0 .5rem; }
+  .cta p { margin:0 0 1rem; opacity:.85; font-size:.92rem; }
+  .cta a { display:inline-block; background:#fff; color:#0f1d40; font-weight:800; text-decoration:none; border-radius:10px; padding:.8rem 1.25rem; }
   main { padding:0 1rem; }
   section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem; margin:1rem 0; }
   h2 { font-size:1.15rem; margin:0 0 .75rem; }
@@ -53,11 +73,25 @@
 </head>
 <body>
 <header><div class="inner">
-  <h1>군집사</h1>
-  <p>공군 모집병 지원 준비 도우미 · <span id="round"></span></p>
+  <span class="hero-badge">26년 12회차 모집 · 27년 3월 15일 입영 대비</span>
+  <h1>군집사 <small>공군 모집병 3분 준비 도우미</small></h1>
+  <p>복잡한 공군 모집 공고, 내 조건 입력 한 번으로 끝내세요</p>
+  <div class="quotes">
+    <p>"수십 페이지짜리 모집 공고문, 내 전공·자격증이 몇 점인지 헷갈리셨나요?"</p>
+    <p>"서류 마감일부터 신체검사·실기 일정까지 역산하다 놓칠까 봐 불안하셨나요?"</p>
+  </div>
+  <p class="hero-solve">이제 공고문 뒤지며 시간 쓰지 말고, 3분 만에 예상 점수와 나만의 준비 일정표를 확인하세요.</p>
+  <p class="round">데이터 기준: <span id="round"></span></p>
 </div></header>
 
 <main>
+  <h2 class="section-title">왜 군집사인가요?</h2>
+  <div class="features">
+    <article><div class="num">01</div><h3>3분 컷 배점·자격 확인</h3><p>전문기술병 예상 배점 자동 계산부터 전문특기병 지원 요건 체크까지 한 번에 확인합니다.</p></article>
+    <article><div class="num">02</div><h3>입영일 기준 자동 역산 일정</h3><p>접수 마감(12/3)부터 입영일(3/15)까지 내가 지금 챙겨야 할 D-Day와 준비물을 놓치지 않게 알려줍니다.</p></article>
+    <article><div class="num">03</div><h3>원클릭 병무청 공식 연동</h3><p>점수와 일정을 확인한 뒤 헤매지 않도록 병무청 접수·서류·민원 페이지로 바로 연결합니다.</p></article>
+  </div>
+
   <div id="closedBanner" class="banner hidden" role="status"></div>
 
   <section aria-labelledby="h-links">
@@ -110,6 +144,24 @@
     <p class="muted">체크한 내용은 이 브라우저에만 저장됩니다.</p>
     <div id="checklist"></div>
   </section>
+
+  <h2 class="section-title">먼저 써본 지원자들의 한마디</h2>
+  <div class="reviews">
+    <blockquote class="review"><p>"공고문 PDF만 볼 때는 내가 지원 가능한 직종인지 헷갈렸는데, 조건 고르자마자 배점이랑 동점자 기준까지 바로 떠서 속이 시원합니다."</p><cite>21세 · 전자공학과 2학년 예비 지원자</cite></blockquote>
+    <blockquote class="review"><p>"1차 발표 후 신체검사 날짜가 지역마다 달라서 헷갈렸는데 기준일별 D-Day랑 체크리스트가 정리되어 있어 실수할 일이 없겠어요."</p><cite>22세 · 26년 12회차 지원 예정자</cite></blockquote>
+  </div>
+  <p class="muted">※ MVP 시연용 예시 후기입니다. 실제 사용자 후기는 설문 결과로 업데이트됩니다.</p>
+
+  <h2 class="section-title">자주 묻는 질문</h2>
+  <div class="faq"><h3>Q1. 여기서 나온 예상 점수로 합격 여부를 알 수 있나요?</h3><p>A. 아니요. 군집사는 병무청 배점 기준에 따른 본인의 예상 환산 점수와 지원 자격 충족 여부만 계산해 주며, 회차별 경쟁률에 따라 달라지는 합격 커트라인은 예측하지 않습니다.</p></div>
+  <div class="faq"><h3>Q2. 전문기술병과 전문특기병 중 무엇을 선택해야 하나요?</h3><p>A. 관련 자격증·면허나 대학 전공 점수로 1차 서류 전형 비중이 큰 분야는 '전문기술병', 별도 실기·면접 평가를 거치는 특기 분야는 '전문특기병'을 선택해 확인하시면 됩니다.</p></div>
+  <div class="faq"><h3>Q3. 공고 내용이 바뀌면 바로 반영되나요?</h3><p>A. 현재 버전은 26년 12회차 공고 데이터를 기준으로 제작된 MVP입니다. 향후 실시간 공고 자동 연동 기능이 업데이트될 예정이며, 최종 지원 전 병무청 원문 공고를 꼭 함께 확인해 주세요.</p></div>
+
+  <section class="cta" aria-labelledby="h-cta">
+    <h2 id="h-cta">지금 3분 만에 공군 지원 준비를 끝내보세요</h2>
+    <p>더 나은 서비스를 위해 1분 설문으로 사용 후기를 남겨주세요. 여러분의 피드백이 다음 업데이트에 반영됩니다.</p>
+    <a id="ctaSurvey" href="https://forms.gle/qGQf7uvVfxF8rPjG7" target="_blank" rel="noopener">설문 참여하고 피드백 남기기 →</a>
+  </section>
 </main>
 
 <footer>
@@ -135,7 +187,7 @@ const RECRUIT_DATA = {
     { label: "군지원 민원·조회", url: "https://mwpt.mma.go.kr/caisBMHS/index_mwps.jsp?menuNo=22037" },
     { label: "공군 FAQ", url: "https://www.mma.go.kr/board/boardList.do?mc=usr0000158&gesipan_id=121" }
   ],
-  survey_url: "", // TODO: 구글 폼 링크 입력
+  survey_url: "https://forms.gle/qGQf7uvVfxF8rPjG7",
   schedule: {
     application_start: "2026-11-27 14:00",
     application_end: "2026-12-03 14:00",
@@ -457,6 +509,7 @@ $("round").textContent = `${RECRUIT_DATA.meta.recruitment_round} · ${RECRUIT_DA
 $("dataTitle").textContent = RECRUIT_DATA.meta.title;
 $("links").innerHTML = RECRUIT_DATA.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener"${l.primary ? ' class="primary"' : ""}>${l.label}</a>`).join("");
 $("survey").innerHTML = RECRUIT_DATA.survey_url ? `<a href="${RECRUIT_DATA.survey_url}" target="_blank" rel="noopener">사용 후기 설문 참여하기 (1분)</a>` : "사용 후기 설문: 준비 중";
+$("ctaSurvey").href = RECRUIT_DATA.survey_url;
 $("region").innerHTML = options(Object.keys(RECRUIT_DATA.schedule.physical_exam_by_region).map(k => [k, k]));
 $("major").innerHTML = options(Object.entries(RULES.전문기술병.major_scores).filter(([k]) => !["비전공_고퇴이하", "차량운전_일괄"].includes(k)).map(([k, p]) => [k, `${label(k)} (${p}점)`]));
 $("baseDate").value = new Date().toLocaleDateString("sv-SE");
